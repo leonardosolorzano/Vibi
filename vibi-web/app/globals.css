@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ink: 32 37 31;
+  --moss: 49 92 70;
+  --moss-hover: 36 75 56;
+  --canvas: 246 247 243;
+  --surface: 255 255 255;
+  --line: 230 233 225;
+  --line-strong: 223 228 220;
+  --muted: 105 113 104;
+  --muted-soft: 138 145 136;
+  --moss-soft: 234 241 233;
+  --moss-deep: 32 63 48;
+  --moss-deep-text: 197 217 201;
+  --danger: 143 63 47;
+  --danger-soft: 255 246 243;
+  color-scheme: light;
+}
+
+.dark {
+  --ink: 231 236 229;
+  --moss: 95 154 118;
+  --moss-hover: 120 173 140;
+  --canvas: 21 26 22;
+  --surface: 28 35 30;
+  --line: 45 54 48;
+  --line-strong: 58 70 62;
+  --muted: 168 178 166;
+  --muted-soft: 135 145 133;
+  --moss-soft: 26 40 33;
+  --moss-deep: 20 38 29;
+  --moss-deep-text: 173 204 184;
+  --danger: 232 160 144;
+  --danger-soft: 58 38 35;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: rgb(var(--canvas));
+  color: rgb(var(--ink));
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+::selection {
+  background: rgb(var(--moss) / 0.22);
+}
