@@ -57,7 +57,7 @@ export function ProjectsGrid({
                 <div className="mb-3 flex items-center justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-2">
                     <span
-                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      className="h-2.5 w-2.5 shrink-0 rounded-full ring-1 ring-black/10 dark:ring-white/25"
                       style={{ backgroundColor: project.color || "rgb(var(--moss))" }}
                     />
                     <span className="truncate font-semibold">{project.name}</span>
