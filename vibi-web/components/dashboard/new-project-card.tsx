@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 
-import { cardClass, fieldClass, secondaryButtonClass } from "@/lib/styles";
+import { cardClass, fieldClass, secondaryButtonClass, textareaClass } from "@/lib/styles";
 import type { NewProjectInput } from "@/types/vibi";
 
 export function NewProjectCard({
@@ -50,7 +50,7 @@ export function NewProjectCard({
           required
         />
         <textarea
-          className={`${fieldClass} min-h-20 resize-y`}
+          className={textareaClass}
           disabled={disabled || submitting}
           maxLength={500}
           name="description"

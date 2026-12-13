@@ -5,7 +5,7 @@ import type { FormEvent } from "react";
 
 import { ErrorBanner } from "@/components/ui/error-banner";
 import { ThemeToggle } from "@/components/ui/theme-toggle";
-import { fieldClass, primaryButtonClass, secondaryButtonClass } from "@/lib/styles";
+import { fieldClass, primaryButtonClass, secondaryButtonClass, selectClass, textareaClass } from "@/lib/styles";
 import { formatDuration } from "@/lib/format";
 import type { CheckpointInput, FocusSession } from "@/types/vibi";
 
@@ -194,17 +194,29 @@ export function ActiveSessionCard({
 
               <label className="block space-y-2 text-sm font-medium">
                 Estado
-                <select className={fieldClass} disabled={savingCheckpoint} name="status" defaultValue="completed">
-                  <option value="completed">Completado</option>
-                  <option value="partial">Parcial</option>
-                  <option value="blocked">Bloqueado</option>
-                </select>
+                <div className="relative">
+                  <select className={selectClass} disabled={savingCheckpoint} name="status" defaultValue="completed">
+                    <option value="completed">Completado</option>
+                    <option value="partial">Parcial</option>
+                    <option value="blocked">Bloqueado</option>
+                  </select>
+                  <svg
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted-soft"
+                    fill="none"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    width="16"
+                  >
+                    <path d="m6 9 6 6 6-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+                  </svg>
+                </div>
               </label>
 
               <label className="block space-y-2 text-sm font-medium">
                 ¿Qué avanzaste?
                 <textarea
-                  className={`${fieldClass} min-h-24 resize-y`}
+                  className={textareaClass}
                   disabled={savingCheckpoint}
                   maxLength={2000}
                   name="summary"
@@ -216,7 +228,7 @@ export function ActiveSessionCard({
               <label className="block space-y-2 text-sm font-medium">
                 Próximo paso exacto
                 <textarea
-                  className={`${fieldClass} min-h-24 resize-y`}
+                  className={textareaClass}
                   disabled={savingCheckpoint}
                   maxLength={1000}
                   name="next_step"
@@ -229,7 +241,7 @@ export function ActiveSessionCard({
                 Enlaces o contexto clave{" "}
                 <span className="font-normal text-muted-soft">(uno por línea)</span>
                 <textarea
-                  className={`${fieldClass} min-h-20 resize-y`}
+                  className={textareaClass}
                   disabled={savingCheckpoint}
                   name="context_links"
                   placeholder="URL, rama, archivo o nota"

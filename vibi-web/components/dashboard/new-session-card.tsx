@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { FormEvent } from "react";
 
-import { cardClass, fieldClass, primaryButtonClass } from "@/lib/styles";
+import { cardClass, fieldClass, primaryButtonClass, selectClass, textareaClass } from "@/lib/styles";
 import type { Project, StartSessionInput } from "@/types/vibi";
 
 export function NewSessionCard({
@@ -63,24 +63,36 @@ export function NewSessionCard({
         <form className="space-y-4" onSubmit={handleSubmit}>
           <label className="block space-y-2 text-sm font-medium">
             Proyecto
-            <select
-              className={fieldClass}
-              disabled={disabled || submitting}
-              value={selectedProject?.id ?? ""}
-              onChange={(event) => onSelectProject(event.target.value)}
-            >
-              {projects.map((project) => (
-                <option key={project.id} value={project.id}>
-                  {project.name}
-                </option>
-              ))}
-            </select>
+            <div className="relative">
+              <select
+                className={selectClass}
+                disabled={disabled || submitting}
+                value={selectedProject?.id ?? ""}
+                onChange={(event) => onSelectProject(event.target.value)}
+              >
+                {projects.map((project) => (
+                  <option key={project.id} value={project.id}>
+                    {project.name}
+                  </option>
+                ))}
+              </select>
+              <svg
+                aria-hidden="true"
+                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-muted-soft"
+                fill="none"
+                height="16"
+                viewBox="0 0 24 24"
+                width="16"
+              >
+                <path d="m6 9 6 6 6-6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
+              </svg>
+            </div>
           </label>
 
           <label className="block space-y-2 text-sm font-medium">
             Intención de este bloque
             <textarea
-              className={`${fieldClass} min-h-24 resize-y`}
+              className={textareaClass}
               disabled={disabled || submitting}
               maxLength={500}
               name="intention"
@@ -94,7 +106,7 @@ export function NewSessionCard({
               Duración planeada <span className="font-normal text-muted-soft">(opcional)</span>
               <div className="relative">
                 <input
-                  className={fieldClass}
+                  className={`${fieldClass} appearance-none pr-14`}
                   disabled={disabled || submitting}
                   max="1440"
                   min="1"
@@ -102,7 +114,7 @@ export function NewSessionCard({
                   placeholder="45"
                   type="number"
                 />
-                <span className="pointer-events-none absolute right-4 top-3.5 text-sm text-muted-soft">
+                <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm text-muted-soft">
                   min
                 </span>
               </div>

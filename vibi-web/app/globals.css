@@ -21,20 +21,20 @@
 }
 
 .dark {
-  --ink: 231 236 229;
-  --moss: 95 154 118;
-  --moss-hover: 120 173 140;
-  --canvas: 21 26 22;
-  --surface: 28 35 30;
-  --line: 45 54 48;
-  --line-strong: 58 70 62;
-  --muted: 168 178 166;
-  --muted-soft: 135 145 133;
-  --moss-soft: 26 40 33;
-  --moss-deep: 20 38 29;
-  --moss-deep-text: 173 204 184;
-  --danger: 232 160 144;
-  --danger-soft: 58 38 35;
+  --ink: 243 248 244;
+  --moss: 151 209 170;
+  --moss-hover: 177 227 193;
+  --canvas: 5 8 6;
+  --surface: 12 17 14;
+  --line: 35 47 39;
+  --line-strong: 49 65 54;
+  --muted: 174 190 178;
+  --muted-soft: 133 150 137;
+  --moss-soft: 18 34 25;
+  --moss-deep: 8 24 16;
+  --moss-deep-text: 185 220 196;
+  --danger: 255 168 150;
+  --danger-soft: 50 28 25;
   color-scheme: dark;
 }
 
