@@ -3,7 +3,7 @@
 import { useState } from "react";
 
 import { formatSavedAt } from "@/lib/format";
-import { cardClass } from "@/lib/styles";
+import { cardClass, primaryButtonClass } from "@/lib/styles";
 import type { Project } from "@/types/vibi";
 
 const statusMeta = {
@@ -45,11 +45,28 @@ function CopyButton({ value }: { value: string }) {
   );
 }
 
-export function QuickReentryCard({ project }: { project: Project | null }) {
+export function QuickReentryCard({
+  project,
+  onResume,
+}: {
+  project: Project | null;
+  onResume: (project: Project) => void;
+}) {
   return (
     <section className={`${cardClass} overflow-hidden`}>
       <div className="bg-moss-soft px-5 py-4">
-        <p className="text-xs font-bold uppercase tracking-[0.16em] text-moss">Reentrada rápida</p>
+        <div className="flex items-center justify-between gap-3">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-moss">Reentrada rápida</p>
+          {project && (
+            <span className="inline-flex min-w-0 items-center gap-1.5 text-xs font-medium text-muted">
+              <span
+                className="h-2 w-2 shrink-0 rounded-full ring-1 ring-black/10 dark:ring-white/25"
+                style={{ backgroundColor: project.color || "rgb(var(--moss))" }}
+              />
+              <span className="truncate">{project.name}</span>
+            </span>
+          )}
+        </div>
         <h2 className="mt-1 text-lg font-semibold">Empieza por aquí</h2>
       </div>
 
@@ -66,6 +83,17 @@ export function QuickReentryCard({ project }: { project: Project | null }) {
               )}
             </div>
             <p className="mt-2 text-lg font-medium leading-7">{project.last_next_step}</p>
+
+            <div className="mt-4 flex flex-wrap items-center gap-2">
+              <button
+                className={`${primaryButtonClass} min-h-11 px-4 py-2.5`}
+                onClick={() => onResume(project)}
+                type="button"
+              >
+                Usar como intención
+              </button>
+              <CopyButton value={project.last_next_step} />
+            </div>
 
             {project.last_summary && (
               <div className="mt-5 border-t border-line pt-4">

@@ -7,6 +7,8 @@ import { ErrorBanner } from "@/components/ui/error-banner";
 import { useElapsedTime } from "@/hooks/use-elapsed-time";
 import { useWorkspace } from "@/hooks/use-workspace";
 
+import type { Project } from "@/types/vibi";
+
 import { ActiveSessionCard } from "./active-session-card";
 import { ConnectionNotice } from "./connection-notice";
 import { DashboardHeader } from "./dashboard-header";
@@ -20,10 +22,39 @@ export function VibiDashboard() {
   const workspace = useWorkspace();
   const now = useElapsedTime(Boolean(workspace.activeSession));
   const [authOpen, setAuthOpen] = useState(false);
+  const [intention, setIntention] = useState("");
+  const [autoIntention, setAutoIntention] = useState(false);
 
   if (!workspace.ready) return <WorkspaceLoading />;
 
   const actionsDisabled = workspace.busy || !workspace.hasSession;
+
+  function handleSelectProject(projectId: string) {
+    if (autoIntention) {
+      setIntention("");
+      setAutoIntention(false);
+    }
+    workspace.selectProject(projectId);
+  }
+
+  function handleIntentionChange(value: string) {
+    setIntention(value);
+    setAutoIntention(false);
+  }
+
+  function resumeFromCheckpoint(project: Project) {
+    if (autoIntention) setIntention("");
+    workspace.selectProject(project.id);
+    if (project.last_next_step) {
+      setIntention(project.last_next_step);
+      setAutoIntention(true);
+    }
+    window.requestAnimationFrame(() => {
+      const field = document.getElementById("intention") as HTMLTextAreaElement | null;
+      field?.focus({ preventScroll: false });
+      field?.scrollIntoView({ behavior: "smooth", block: "center" });
+    });
+  }
 
   if (workspace.activeSession) {
     return (
@@ -91,21 +122,25 @@ export function VibiDashboard() {
 
           <NewSessionCard
             disabled={actionsDisabled}
-            onSelectProject={workspace.selectProject}
+            intention={intention}
+            onIntentionChange={handleIntentionChange}
+            onSelectProject={handleSelectProject}
             onStart={workspace.startSession}
             projects={workspace.projects}
             selectedProject={workspace.selectedProject}
           />
 
           <ProjectsGrid
-            onSelect={workspace.selectProject}
+            disabled={actionsDisabled}
+            onResume={resumeFromCheckpoint}
+            onSelect={handleSelectProject}
             projects={workspace.projects}
             selectedProjectId={workspace.selectedProject?.id ?? ""}
           />
         </section>
 
         <aside className="space-y-5">
-          <QuickReentryCard project={workspace.selectedProject} />
+          <QuickReentryCard onResume={resumeFromCheckpoint} project={workspace.selectedProject} />
           <NewProjectCard disabled={actionsDisabled} onCreate={workspace.createProject} />
           <p className="px-1 text-xs leading-5 text-muted-soft">
             Vibi guarda la intención, las distracciones y el siguiente paso. Tu foco sigue siendo tuyo.
