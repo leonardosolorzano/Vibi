@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import { formatSavedAt } from "@/lib/format";
+import { formatSavedAtExact, formatSavedAtRelative } from "@/lib/format";
 import { cardClass, primaryButtonClass } from "@/lib/styles";
 import type { Project } from "@/types/vibi";
 
@@ -82,7 +82,8 @@ export function QuickReentryCard({
                 </span>
               )}
             </div>
-            <p className="mt-2 text-lg font-medium leading-7">{project.last_next_step}</p>
+            <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.12em] text-moss">Próximo paso</p>
+            <p className="mt-1 text-lg font-medium leading-7">{project.last_next_step}</p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
               <button
@@ -143,7 +144,10 @@ export function QuickReentryCard({
 
             {project.last_session_at && (
               <p className="mt-4 text-xs text-muted-soft">
-                Guardado {formatSavedAt(project.last_session_at)}
+                Guardado{" "}
+                <time dateTime={project.last_session_at} title={formatSavedAtExact(project.last_session_at)}>
+                  {formatSavedAtRelative(project.last_session_at)}
+                </time>
               </p>
             )}
           </>

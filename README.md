@@ -1,5 +1,9 @@
 # Vibi
 
+<p align="center">
+  <img src="vibi-web/public/vibi-logo.svg" alt="Vibi" width="200" />
+</p>
+
 Vibi es una aplicación ligera de Deep Work para registrar la intención de cada bloque, aparcar interrupciones y volver al trabajo con un próximo paso exacto.
 
 ## Estructura

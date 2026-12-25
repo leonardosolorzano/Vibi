@@ -8,6 +8,7 @@ import { getErrorMessage } from "@/lib/errors";
 import type { AuthMode } from "@/types/vibi";
 
 import { ErrorBanner } from "@/components/ui/error-banner";
+import { VibiMark } from "@/components/ui/vibi-logo";
 
 export function AuthDialog({
   open,
@@ -82,15 +83,18 @@ export function AuthDialog({
         role="dialog"
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-moss">Cuenta opcional</p>
-            <h2 className="mt-2 text-2xl font-semibold" id="auth-title">
-              {mode === "register" ? "Crea tu cuenta" : "Entra a tu cuenta"}
-            </h2>
-            <p className="mt-2 text-sm leading-6 text-muted">
-              Vibi funciona sin cuenta. Inicia sesión solo si quieres recuperar tu contexto en otros
-              dispositivos.
-            </p>
+          <div className="flex items-start gap-3">
+            <VibiMark className="h-9 w-9 shrink-0" />
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-moss">Cuenta opcional</p>
+              <h2 className="mt-2 text-2xl font-semibold" id="auth-title">
+                {mode === "register" ? "Crea tu cuenta" : "Entra a tu cuenta"}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-muted">
+                Vibi funciona sin cuenta. Inicia sesión solo si quieres recuperar tu contexto en otros
+                dispositivos.
+              </p>
+            </div>
           </div>
           <button
             aria-label="Cerrar"

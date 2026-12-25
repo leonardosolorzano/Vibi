@@ -1,4 +1,5 @@
 import { ThemeToggle } from "@/components/ui/theme-toggle";
+import { VibiLogo } from "@/components/ui/vibi-logo";
 
 export function DashboardHeader({
   email,
@@ -19,11 +20,8 @@ export function DashboardHeader({
   return (
     <header className="sticky top-0 z-30 border-b border-line bg-surface/85 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3.5">
-        <a className="flex items-center gap-2.5 font-bold tracking-tight" href="#">
-          <span className="grid h-8 w-8 place-items-center rounded-xl bg-moss text-base text-white dark:text-[#07110b]">v</span>
-          <span className="text-lg">
-            vibi<span className="text-moss">.</span>
-          </span>
+        <a aria-label="Vibi — Inicio" className="flex items-center" href="#">
+          <VibiLogo className="h-8 w-auto" />
         </a>
 
         <div className="flex min-w-0 items-center gap-2 sm:gap-3">

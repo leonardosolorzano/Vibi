@@ -84,7 +84,7 @@ export function ProjectsGrid({
                   </p>
                   {project.last_next_step ? (
                     <div className="mt-4 border-t border-line pt-3">
-                      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-moss">Al retomar</p>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-moss">Próximo paso</p>
                       <p className="mt-1 line-clamp-2 text-sm font-medium leading-5">
                         {project.last_next_step}
                       </p>

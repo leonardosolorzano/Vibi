@@ -10,6 +10,7 @@ import {
   readableOn,
 } from "@/lib/colors";
 import { fieldClass, primaryButtonClass, secondaryButtonClass, textareaClass } from "@/lib/styles";
+import { VibiMark } from "@/components/ui/vibi-logo";
 import type { NewProjectInput } from "@/types/vibi";
 
 export function NewProjectDialog({
@@ -78,11 +79,14 @@ export function NewProjectDialog({
         role="dialog"
       >
         <div className="flex items-start justify-between gap-4">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.16em] text-moss">Nuevo proyecto</p>
-            <h2 className="mt-2 text-2xl font-semibold" id="new-project-title">
-              Dale un lugar a tu trabajo
-            </h2>
+          <div className="flex items-start gap-3">
+            <VibiMark className="h-9 w-9 shrink-0" />
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-moss">Nuevo proyecto</p>
+              <h2 className="mt-2 text-2xl font-semibold" id="new-project-title">
+                Dale un lugar a tu trabajo
+              </h2>
+            </div>
           </div>
           <button
             aria-label="Cerrar"
