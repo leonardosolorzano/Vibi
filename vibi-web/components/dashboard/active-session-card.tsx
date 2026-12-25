@@ -15,6 +15,7 @@ export function ActiveSessionCard({
   now,
   onAddInterruption,
   onSaveCheckpoint,
+  onCancel,
   onOpenAuth,
   onSignOut,
   busy,
@@ -26,6 +27,7 @@ export function ActiveSessionCard({
   now: number;
   onAddInterruption: (note: string) => Promise<boolean>;
   onSaveCheckpoint: (input: CheckpointInput) => Promise<boolean>;
+  onCancel: () => Promise<boolean>;
   onOpenAuth: () => void;
   onSignOut: () => void;
   busy: boolean;
@@ -35,6 +37,8 @@ export function ActiveSessionCard({
 }) {
   const [savingNote, setSavingNote] = useState(false);
   const [savingCheckpoint, setSavingCheckpoint] = useState(false);
+  const [cancelling, setCancelling] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
 
   async function handleInterruption(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -68,6 +72,20 @@ export function ActiveSessionCard({
       });
     } finally {
       setSavingCheckpoint(false);
+    }
+  }
+
+  async function handleCancel() {
+    if (!confirmCancel) {
+      setConfirmCancel(true);
+      return;
+    }
+    setCancelling(true);
+    try {
+      await onCancel();
+    } finally {
+      setCancelling(false);
+      setConfirmCancel(false);
     }
   }
 
@@ -222,9 +240,23 @@ export function ActiveSessionCard({
                 />
               </label>
 
-              <button className={`${primaryButtonClass} w-full`} disabled={savingCheckpoint}>
+              <button className={`${primaryButtonClass} w-full`} disabled={savingCheckpoint || cancelling}>
                 {savingCheckpoint ? "Guardando checkpoint..." : "Guardar checkpoint y cerrar"}
               </button>
+
+              <div className="border-t border-line pt-4">
+                <button
+                  className="text-sm font-semibold text-red-600 transition hover:text-red-700 disabled:opacity-60 dark:text-red-400 dark:hover:text-red-300"
+                  disabled={savingCheckpoint || cancelling}
+                  onClick={() => void handleCancel()}
+                  type="button"
+                >
+                  {cancelling ? "Descartando..." : confirmCancel ? "Confirmar descarte del bloque" : "Descartar bloque sin guardar"}
+                </button>
+                {confirmCancel && !cancelling && (
+                  <p className="mt-1 text-xs text-muted-soft">Esto elimina el bloque activo y sus notas.</p>
+                )}
+              </div>
             </form>
           </section>
         </div>

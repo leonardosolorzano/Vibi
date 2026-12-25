@@ -8,8 +8,13 @@ from pydantic import ValidationError
 
 from app.core.config import JWT_SECRET_KEY
 from app.schemas.auth import UserRead
-from app.schemas.focus_session import CheckpointCreate, FocusSessionCreate, InterruptionCreate
-from app.schemas.project import ProjectCreate
+from app.schemas.focus_session import (
+    CheckpointCreate,
+    CheckpointUpdate,
+    FocusSessionCreate,
+    InterruptionCreate,
+)
+from app.schemas.project import ProjectCreate, ProjectUpdate
 from app.services.auth import (
     GUEST_EMAIL_DOMAIN,
     create_access_token,
@@ -62,12 +67,15 @@ def test_guest_user_email_is_accepted_by_user_schema() -> None:
     "schema, payload",
     [
         (ProjectCreate, {"name": "   "}),
+        (ProjectUpdate, {"name": "   "}),
         (FocusSessionCreate, {"project_id": str(uuid4()), "intention": "  "}),
         (InterruptionCreate, {"note": "  "}),
         (
             CheckpointCreate,
             {"status": "completed", "summary": "done", "next_step": "  "},
         ),
+        (CheckpointUpdate, {"summary": "  "}),
+        (CheckpointUpdate, {"next_step": "  "}),
     ],
 )
 def test_required_user_text_cannot_be_blank(schema, payload) -> None:

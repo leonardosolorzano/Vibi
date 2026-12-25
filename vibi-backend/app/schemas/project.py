@@ -18,6 +18,22 @@ class ProjectCreate(BaseModel):
         return value
 
 
+class ProjectUpdate(BaseModel):
+    name: str | None = Field(default=None, min_length=1, max_length=120)
+    description: str | None = Field(default=None, max_length=500)
+    color: str | None = Field(default=None, max_length=32)
+
+    @field_validator("name")
+    @classmethod
+    def name_must_not_be_blank(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+        value = value.strip()
+        if not value:
+            raise ValueError("Project name cannot be blank")
+        return value
+
+
 class ProjectRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -31,3 +47,4 @@ class ProjectRead(BaseModel):
     last_context_links: list[str] = Field(default_factory=list)
     last_session_at: datetime | None = None
     last_status: str | None = None
+    last_session_id: UUID | None = None

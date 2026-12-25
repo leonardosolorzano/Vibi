@@ -10,6 +10,7 @@ import { useWorkspace } from "@/hooks/use-workspace";
 import type { Project } from "@/types/vibi";
 
 import { ActiveSessionCard } from "./active-session-card";
+import { CheckpointDialog } from "./checkpoint-dialog";
 import { ConnectionNotice } from "./connection-notice";
 import { DashboardHeader } from "./dashboard-header";
 import { NewProjectCard } from "./new-project-card";
@@ -24,6 +25,7 @@ export function VibiDashboard() {
   const [authOpen, setAuthOpen] = useState(false);
   const [intention, setIntention] = useState("");
   const [autoIntention, setAutoIntention] = useState(false);
+  const [editingCheckpoint, setEditingCheckpoint] = useState<Project | null>(null);
 
   if (!workspace.ready) return <WorkspaceLoading />;
 
@@ -64,6 +66,7 @@ export function VibiDashboard() {
           now={now}
           onAddInterruption={workspace.addInterruption}
           onSaveCheckpoint={workspace.saveCheckpoint}
+          onCancel={workspace.cancelActiveSession}
           onOpenAuth={() => setAuthOpen(true)}
           onSignOut={() => void workspace.signOut()}
           busy={workspace.busy}
@@ -132,21 +135,37 @@ export function VibiDashboard() {
 
           <ProjectsGrid
             disabled={actionsDisabled}
+            onDelete={workspace.deleteProject}
             onResume={resumeFromCheckpoint}
             onSelect={handleSelectProject}
+            onUpdate={workspace.updateProject}
             projects={workspace.projects}
             selectedProjectId={workspace.selectedProject?.id ?? ""}
           />
         </section>
 
         <aside className="space-y-5">
-          <QuickReentryCard onResume={resumeFromCheckpoint} project={workspace.selectedProject} />
+          <QuickReentryCard
+            onEditCheckpoint={setEditingCheckpoint}
+            onResume={resumeFromCheckpoint}
+            project={workspace.selectedProject}
+          />
           <NewProjectCard disabled={actionsDisabled} onCreate={workspace.createProject} />
           <p className="px-1 text-xs leading-5 text-muted-soft">
             Vibi guarda la intención, las distracciones y el siguiente paso. Tu foco sigue siendo tuyo.
           </p>
         </aside>
       </div>
+
+      {editingCheckpoint && (
+        <CheckpointDialog
+          disabled={actionsDisabled}
+          onClose={() => setEditingCheckpoint(null)}
+          onSave={workspace.editCheckpoint}
+          open
+          project={editingCheckpoint}
+        />
+      )}
 
       <AuthDialog
         onAuthenticate={workspace.authenticate}

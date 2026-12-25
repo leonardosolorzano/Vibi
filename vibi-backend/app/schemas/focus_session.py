@@ -49,6 +49,22 @@ class CheckpointCreate(BaseModel):
         return value
 
 
+class CheckpointUpdate(BaseModel):
+    summary: str | None = Field(default=None, min_length=1, max_length=2000)
+    next_step: str | None = Field(default=None, min_length=1, max_length=1000)
+    context_links: list[str] | None = Field(default=None, max_length=30)
+
+    @field_validator("summary", "next_step")
+    @classmethod
+    def checkpoint_text_must_not_be_blank(cls, value: str | None) -> str | None:
+        if value is None:
+            return value
+        value = value.strip()
+        if not value:
+            raise ValueError("Checkpoint text cannot be blank")
+        return value
+
+
 class FocusSessionRead(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

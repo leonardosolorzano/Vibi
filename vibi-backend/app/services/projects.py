@@ -4,6 +4,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models import FocusSession, Project
+from app.schemas.project import ProjectUpdate
 
 
 def list_projects(db: Session, user_id: UUID) -> list[Project]:
@@ -32,3 +33,27 @@ def latest_checkpoint(db: Session, project_id: UUID) -> FocusSession | None:
         .order_by(FocusSession.ended_at.desc())
         .limit(1)
     )
+
+
+def update_project(db: Session, user_id: UUID, project_id: UUID, data: ProjectUpdate) -> Project | None:
+    project = get_project(db, user_id, project_id)
+    if project is None:
+        return None
+    if data.name is not None:
+        project.name = data.name.strip()
+    if data.description is not None:
+        project.description = data.description.strip()
+    if data.color is not None:
+        project.color = data.color
+    db.commit()
+    db.refresh(project)
+    return project
+
+
+def delete_project(db: Session, user_id: UUID, project_id: UUID) -> bool:
+    project = get_project(db, user_id, project_id)
+    if project is None:
+        return False
+    db.delete(project)
+    db.commit()
+    return True

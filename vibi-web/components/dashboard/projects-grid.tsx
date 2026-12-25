@@ -1,5 +1,11 @@
+"use client";
+
+import { useState } from "react";
+
 import { cardClass } from "@/lib/styles";
-import type { Project } from "@/types/vibi";
+import type { NewProjectInput, Project } from "@/types/vibi";
+
+import { ProjectDialog } from "./project-dialog";
 
 const statusMeta = {
   completed: {
@@ -25,13 +31,19 @@ export function ProjectsGrid({
   disabled,
   onSelect,
   onResume,
+  onUpdate,
+  onDelete,
 }: {
   projects: Project[];
   selectedProjectId: string;
   disabled: boolean;
   onSelect: (projectId: string) => void;
   onResume: (project: Project) => void;
+  onUpdate: (projectId: string, input: NewProjectInput) => Promise<boolean>;
+  onDelete: (projectId: string) => Promise<boolean>;
 }) {
+  const [editing, setEditing] = useState<Project | null>(null);
+
   return (
     <section className="mt-9">
       <div className="mb-4 flex items-end justify-between">
@@ -97,9 +109,18 @@ export function ProjectsGrid({
                 </button>
 
                 <div className="flex items-center justify-between gap-3 border-t border-line bg-canvas/60 px-4 py-2.5">
-                  <span className="text-xs text-muted-soft">
-                    {isSelected ? "Proyecto activo" : "Clic para seleccionar"}
-                  </span>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-muted-soft">
+                      {isSelected ? "Proyecto activo" : "Clic para seleccionar"}
+                    </span>
+                    <button
+                      className="rounded-md px-2 py-1 text-xs font-semibold text-muted transition hover:bg-surface hover:text-ink"
+                      onClick={() => setEditing(project)}
+                      type="button"
+                    >
+                      Editar
+                    </button>
+                  </div>
                   <button
                     className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-semibold text-moss transition hover:bg-moss-soft disabled:opacity-50"
                     disabled={disabled}
@@ -108,13 +129,7 @@ export function ProjectsGrid({
                   >
                     Retomar
                     <svg aria-hidden="true" fill="none" height="13" viewBox="0 0 24 24" width="13">
-                      <path
-                        d="M5 12h14m-6-6 6 6-6 6"
-                        stroke="currentColor"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                        strokeWidth="2"
-                      />
+                      <path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" />
                     </svg>
                   </button>
                 </div>
@@ -123,6 +138,15 @@ export function ProjectsGrid({
           })}
         </div>
       )}
+
+      <ProjectDialog
+        disabled={disabled}
+        onClose={() => setEditing(null)}
+        onDelete={editing ? () => onDelete(editing.id) : undefined}
+        onSave={(input) => (editing ? onUpdate(editing.id, input) : Promise.resolve(false))}
+        open={Boolean(editing)}
+        project={editing}
+      />
     </section>
   );
 }

@@ -9,9 +9,11 @@ import type {
   AuthMode,
   AuthResponse,
   CheckpointInput,
+  CheckpointUpdateInput,
   FocusSession,
   NewProjectInput,
   Project,
+  ProjectUpdateInput,
   StartSessionInput,
   User,
 } from "@/types/vibi";
@@ -211,6 +213,29 @@ export function useWorkspace() {
     [withSession],
   );
 
+  const updateProject = useCallback(
+    (projectId: string, input: ProjectUpdateInput) =>
+      withSession(async (accessToken) => {
+        const updated = await api.updateProject(accessToken, projectId, input);
+        setProjects((current) => current.map((project) => (project.id === projectId ? updated : project)));
+      }),
+    [withSession],
+  );
+
+  const deleteProject = useCallback(
+    (projectId: string) =>
+      withSession(async (accessToken) => {
+        await api.deleteProject(accessToken, projectId);
+        setProjects((current) => {
+          const next = current.filter((project) => project.id !== projectId);
+          setSelectedProjectId((selected) => (selected === projectId ? (next[0]?.id ?? "") : selected));
+          return next;
+        });
+        setActiveSession((current) => (current?.project_id === projectId ? null : current));
+      }),
+    [withSession],
+  );
+
   const startSession = useCallback(
     (input: StartSessionInput) =>
       withSession(async (accessToken) => {
@@ -271,6 +296,34 @@ export function useWorkspace() {
     [activeSession, withSession],
   );
 
+  const cancelActiveSession = useCallback(
+    () =>
+      withSession(async (accessToken) => {
+        if (!activeSession) throw new Error(ACTIVE_SESSION_REQUIRED_MESSAGE);
+        try {
+          await api.cancelSession(accessToken, activeSession.id);
+        } catch (actionError) {
+          if (actionError instanceof ApiError && actionError.status === 404) {
+            setActiveSession(null);
+            return;
+          }
+          throw actionError;
+        }
+        setActiveSession(null);
+      }),
+    [activeSession, withSession],
+  );
+
+  const editCheckpoint = useCallback(
+    (sessionId: string, input: CheckpointUpdateInput) =>
+      withSession(async (accessToken) => {
+        await api.updateCheckpoint(accessToken, sessionId, input);
+        const refreshedProjects = await api.listProjects(accessToken);
+        setProjects(refreshedProjects);
+      }),
+    [withSession],
+  );
+
   const selectProject = useCallback((projectId: string) => {
     setSelectedProjectId(projectId);
   }, []);
@@ -289,9 +342,13 @@ export function useWorkspace() {
     signOut,
     authenticate,
     createProject,
+    updateProject,
+    deleteProject,
     startSession,
     addInterruption,
     saveCheckpoint,
+    cancelActiveSession,
+    editCheckpoint,
     selectProject,
   };
 }

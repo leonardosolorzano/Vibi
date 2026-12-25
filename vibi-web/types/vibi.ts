@@ -42,6 +42,19 @@ export type Project = {
   last_context_links: string[];
   last_session_at: string | null;
   last_status: "completed" | "partial" | "blocked" | null;
+  last_session_id: string | null;
+};
+
+export type ProjectUpdateInput = {
+  name?: string;
+  description?: string;
+  color?: string;
+};
+
+export type CheckpointUpdateInput = {
+  summary?: string;
+  next_step?: string;
+  context_links?: string[];
 };
 
 export type FocusSession = {

@@ -48,9 +48,11 @@ function CopyButton({ value }: { value: string }) {
 export function QuickReentryCard({
   project,
   onResume,
+  onEditCheckpoint,
 }: {
   project: Project | null;
   onResume: (project: Project) => void;
+  onEditCheckpoint: (project: Project) => void;
 }) {
   return (
     <section className={`${cardClass} overflow-hidden`}>
@@ -82,7 +84,18 @@ export function QuickReentryCard({
                 </span>
               )}
             </div>
-            <p className="mt-3 text-[11px] font-bold uppercase tracking-[0.12em] text-moss">Próximo paso</p>
+            <div className="mt-3 flex items-center justify-between gap-3">
+              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-moss">Próximo paso</p>
+              {project.last_session_id && (
+                <button
+                  className="rounded-md px-2 py-1 text-xs font-semibold text-muted transition hover:bg-canvas hover:text-ink"
+                  onClick={() => onEditCheckpoint(project)}
+                  type="button"
+                >
+                  Editar
+                </button>
+              )}
+            </div>
             <p className="mt-1 text-lg font-medium leading-7">{project.last_next_step}</p>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">

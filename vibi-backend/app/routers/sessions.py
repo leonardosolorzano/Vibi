@@ -5,15 +5,18 @@ from fastapi import APIRouter, HTTPException, status
 from app.routers.dependencies import CurrentUser, DbDependency
 from app.schemas.focus_session import (
     CheckpointCreate,
+    CheckpointUpdate,
     FocusSessionCreate,
     FocusSessionRead,
     InterruptionCreate,
 )
 from app.services.focus_sessions import (
     add_interruption,
+    cancel_active_session,
     complete_session,
     get_active_session,
     start_session,
+    update_checkpoint,
 )
 
 router = APIRouter(prefix="/sessions", tags=["focus sessions"])
@@ -60,3 +63,23 @@ def create_checkpoint(
     if session is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Active session not found")
     return session
+
+
+@router.patch("/{session_id}/checkpoint", response_model=FocusSessionRead)
+def patch_checkpoint(
+    session_id: UUID,
+    payload: CheckpointUpdate,
+    db: DbDependency,
+    user: CurrentUser,
+) -> FocusSessionRead:
+    session = update_checkpoint(db, user.id, session_id, payload)
+    if session is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Session not found")
+    return session
+
+
+@router.delete("/{session_id}", status_code=status.HTTP_204_NO_CONTENT)
+def discard_session(session_id: UUID, db: DbDependency, user: CurrentUser) -> None:
+    cancelled = cancel_active_session(db, user.id, session_id)
+    if not cancelled:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Active session not found")

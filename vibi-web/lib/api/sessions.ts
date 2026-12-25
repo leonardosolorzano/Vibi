@@ -1,4 +1,9 @@
-import type { CheckpointInput, FocusSession, StartSessionInput } from "@/types/vibi";
+import type {
+  CheckpointInput,
+  CheckpointUpdateInput,
+  FocusSession,
+  StartSessionInput,
+} from "@/types/vibi";
 
 import { request } from "./client";
 
@@ -32,5 +37,22 @@ export function saveCheckpoint(
   return request<FocusSession>(`/sessions/${sessionId}/checkpoint`, token, {
     method: "POST",
     body: JSON.stringify(checkpoint),
+  });
+}
+
+export function updateCheckpoint(
+  token: string,
+  sessionId: string,
+  checkpoint: CheckpointUpdateInput,
+): Promise<FocusSession> {
+  return request<FocusSession>(`/sessions/${sessionId}/checkpoint`, token, {
+    method: "PATCH",
+    body: JSON.stringify(checkpoint),
+  });
+}
+
+export function cancelSession(token: string, sessionId: string): Promise<void> {
+  return request<void>(`/sessions/${sessionId}`, token, {
+    method: "DELETE",
   });
 }

@@ -4,7 +4,7 @@ import { useState } from "react";
 
 import type { NewProjectInput } from "@/types/vibi";
 
-import { NewProjectDialog } from "./new-project-dialog";
+import { ProjectDialog } from "./project-dialog";
 
 export function NewProjectCard({
   disabled,
@@ -30,10 +30,10 @@ export function NewProjectCard({
         <span className="text-xs font-medium text-muted-soft">Crear</span>
       </button>
 
-      <NewProjectDialog
+      <ProjectDialog
         disabled={disabled}
-        onCreate={onCreate}
         onClose={() => setOpen(false)}
+        onSave={onCreate}
         open={open}
       />
     </>

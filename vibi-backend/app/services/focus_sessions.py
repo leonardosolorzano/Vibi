@@ -6,7 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models import FocusSession
-from app.schemas.focus_session import CheckpointCreate, FocusSessionCreate
+from app.schemas.focus_session import CheckpointCreate, CheckpointUpdate, FocusSessionCreate
 from app.services.projects import get_project
 
 
@@ -92,6 +92,44 @@ def complete_session(
     session.summary = data.summary.strip()
     session.next_step = data.next_step.strip()
     session.context_links = [link.strip() for link in data.context_links if link.strip()]
+    db.commit()
+    db.refresh(session)
+    return session
+
+
+def cancel_active_session(db: Session, user_id: UUID, session_id: UUID) -> bool:
+    session = db.scalar(
+        select(FocusSession).where(
+            FocusSession.id == session_id,
+            FocusSession.user_id == user_id,
+            FocusSession.status == "active",
+        )
+    )
+    if session is None:
+        return False
+    db.delete(session)
+    db.commit()
+    return True
+
+
+def update_checkpoint(
+    db: Session, user_id: UUID, session_id: UUID, data: CheckpointUpdate
+) -> FocusSession | None:
+    session = db.scalar(
+        select(FocusSession).where(
+            FocusSession.id == session_id,
+            FocusSession.user_id == user_id,
+            FocusSession.status != "active",
+        )
+    )
+    if session is None:
+        return None
+    if data.summary is not None:
+        session.summary = data.summary.strip()
+    if data.next_step is not None:
+        session.next_step = data.next_step.strip()
+    if data.context_links is not None:
+        session.context_links = [link.strip() for link in data.context_links if link.strip()]
     db.commit()
     db.refresh(session)
     return session
